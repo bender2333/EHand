@@ -1,0 +1,4 @@
+{"seq": 1, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480101030B0200EF4018000000EF4018221732"}
+{"seq": 2, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480102030B0200EF4018000000EF4018221731"}
+{"seq": 3, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480103030B0200EF4018000000EF4018221730"}
+PASS
