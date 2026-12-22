@@ -1,0 +1,33 @@
+verify_uart.py: OK
+Mon Dec 21 23:56:11 UTC 2026
+gw-msoc.svf: OK
+buildsvf/openFPGALoader: OK
+orig: vendor=0x22c2 device=0x1100 link_speed=5.0 GT/s PCIe link_width=4
+write to ram
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 15.00MHz   -> real 15.00MHz  
+Reading gw-msoc.svf with 65692 linesJtag frequency : requested 15.00MHz   -> real 15.00MHz  
+TDO32=0011081B expected=0011081B mask=FFFFFFFF
+Writing SVF gw-msoc.svf: [=                                                 ] 0.17%
+Writing SVF gw-msoc.svf: [===================                               ] 37.74%
+Writing SVF gw-msoc.svf: [========================================          ] 79.82%
+TDO32=00006020 expected=00006020 mask=0000602F
+Writing SVF gw-msoc.svf: [==================================================] 100.00%
+
+Done
+end of SVF file
+UART /dev/ttyUSB1 9600 8N1
+port=/dev/ttyUSB1 duration=8.0s bytes=140 file=raw.bin
+hex[0:32]=45480101030B0200EF4018000000EF401822173245480102030B0200EF401800 ...
+{"seq": 1, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480101030B0200EF4018000000EF4018221732"}
+{"seq": 2, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480102030B0200EF4018000000EF4018221731"}
+{"seq": 3, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480103030B0200EF4018000000EF4018221730"}
+PASS
+{"seq": 8, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480108030B0200EF4018000000EF401822173B"}
+{"seq": 9, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "45480109030B0200EF4018000000EF401822173A"}
+{"seq": 10, "flags": 3, "count": 11, "bitmap": 512, "observed": ["EF4018", "000000", "EF4018"], "clk": 8727, "raw_hex": "4548010A030B0200EF4018000000EF4018221739"}
+PASS
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 15.00MHz   -> real 15.00MHz  
+RESTORED 0x22c2 0x1100 5.0 GT/s PCIe x4
+Mon Dec 21 23:56:34 UTC 2026
