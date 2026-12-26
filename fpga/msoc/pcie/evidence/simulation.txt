@@ -1,0 +1,38 @@
+EHAND mailbox regression start (100 MHz, 6 clocks per command)
+[PASS] inject0 no-injection           n=0 token=00a0 bitmap=00000000 count=11 obs=ef4018/ef4018/ef4018 accept=1
+[PASS] inject10 canonical             n=10 token=beef bitmap=00000200 count=11 obs=ef4018/a5c33c/ef4018 accept=2
+[PASS] inject10 token0001             n=10 token=0001 bitmap=00000200 count=11 obs=123456/abcdef/123456 accept=3
+[PASS] inject10 tokenFFFF             n=10 token=ffff bitmap=00000200 count=11 obs=000000/ffffff/000000 accept=4
+[PASS] inject9 canonical              n=9 token=1111 bitmap=00000100 count=11 obs=a5c33c/ef4018/ef4018 accept=5
+[PASS] inject9 zero-reply bad-max     n=9 token=8000 bitmap=00000100 count=11 obs=ffffff/000000/000000 accept=6
+[PASS] inject11 canonical             n=11 token=2222 bitmap=00000400 count=11 obs=ffffff/ffffff/000000 accept=7
+[PASS] inject11 max-reply bad-zero    n=11 token=7fff bitmap=00000400 count=11 obs=000000/000000/ffffff accept=8
+[PASS] inject11 alt values            n=11 token=cafe bitmap=00000400 count=11 obs=0f0f0f/0f0f0f/f0f0f0 accept=9
+[PASS] fresh cfg inject9              n=9 token=5a5a bitmap=00000100 count=11 obs=d1a2b4/5ac3e1/5ac3e1 accept=10
+[PASS] fresh cfg inject10             n=10 token=a5a5 bitmap=00000200 count=11 obs=5ac3e1/d1a2b4/5ac3e1 accept=11
+[PASS] fresh cfg inject11             n=11 token=09f0 bitmap=00000400 count=11 obs=5ac3e1/5ac3e1/d1a2b4 accept=12
+[PASS] fresh cfg inject0              n=0 token=0f09 bitmap=00000000 count=11 obs=5ac3e1/5ac3e1/5ac3e1 accept=13
+[PASS] reject n=1                     rejected n=1 token=1111
+[PASS] reject n=8                     rejected n=8 token=2222
+[PASS] reject n=12                    rejected n=12 token=3333
+[PASS] reject n=255                   rejected n=255 token=4444
+[PASS] reject n=0 token=0000          rejected n=0 token=0000
+[PASS] reject n=9 token=0000          rejected n=9 token=0000
+[PASS] reject n=10 token=0000         rejected n=10 token=0000
+[PASS] reject n=11 token=0000         rejected n=11 token=0000
+[PASS] busy A3 n9                     rejected n=9 token=9999
+[PASS] busy A3 n0                     rejected n=0 token=aaaa
+[PASS] busy A3 zero token             rejected n=10 token=0000
+[PASS] busy A3 after A1/A2            rejected n=11 token=5555
+[PASS] after busy new cfg inject9     n=9 token=4321 bitmap=00000100 count=11 obs=ad00d0/deadb0/deadb0 accept=15
+[PASS] after busy new cfg inject0     n=0 token=8765 bitmap=00000000 count=11 obs=deadb0/deadb0/deadb0 accept=16
+[PASS] post-reset canonical           n=10 token=beef bitmap=00000200 count=11 obs=ef4018/000000/ef4018 accept=1
+SUMMARY checks=415 errors=0 frames=20
+PASS: tb_mailbox regression
+selector 1 (status) = 1234060b OK
+selector 2 (bitmap) = 00000200 OK
+selector 3 (obs9) = 00ef4018 OK
+selector 4 (obs10) = 00000000 OK
+selector 5 (obs11) = 00ef4018 OK
+selector 8 (accept) = 00000001 OK
+tb_bridge: PASS

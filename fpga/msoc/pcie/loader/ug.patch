@@ -1,0 +1,30 @@
+--- a/src/gowin.cpp
++++ b/src/gowin.cpp
+@@ -387,7 +387,7 @@
+ 		displayReadReg("before program sram", readStatusReg());
+ 	}
+ 	/* Work around FPGA stuck in Bad Command status */
+-	if (is_gw5a) {  // 20231112: no more required but left
++	if (is_gw5a && _idcode != 0x0011081b) {  // 20231112: no more required but left
+ 		reset();
+ 		_jtag->set_state(Jtag::RUN_TEST_IDLE);
+ 		_jtag->toggleClk(1000000);
+@@ -806,11 +806,13 @@
+ 		progress.display(length - remains);
+ 	}
+ 	progress.done();
+-	send_command(0x0a);
+-	uint32_t checksum = static_cast<FsParser *>(_fs.get())->checksum();
+-	checksum = htole32(checksum);
+-	_jtag->shiftDR((uint8_t *)&checksum, NULL, 32);
+-	send_command(0x08);
++	if (_idcode != 0x0011081b) {
++		send_command(0x0a);
++		uint32_t checksum = static_cast<FsParser *>(_fs.get())->checksum();
++		checksum = htole32(checksum);
++		_jtag->shiftDR((uint8_t *)&checksum, NULL, 32);
++		send_command(0x08);
++	}
+ 
+ 	send_command(CONFIG_DISABLE); // config disable
+ 	send_command(NOOP); // noop

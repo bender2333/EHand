@@ -1,3 +1,5 @@
+**Next stage** — [Windows → AI Pro → PCIe → EHAND on MSOC](pcie/README.md) with live command and response records.
+
 # MSOC SRAM BIST bring-up on the EHand Board
 
 Temporary (SRAM-loaded) FPGA self-test of the on-chip SPI engine path on the EHand Board (Kunpeng AI Pro host + OrangePi MSOC, Gowin GW5AT-138B). The design has **no PCIe**, writes nothing to Flash, and the original bitstream is reloaded afterwards. See `CONTEXT.md` and `docs/adr/0004-pl-timing-ps-semantics-pc-agent.md` for the FPGA/host split.

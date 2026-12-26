@@ -1,0 +1,36 @@
+--- a/src/gowin.cpp
++++ b/src/gowin.cpp
+@@ -908,6 +908,33 @@
+  */
+ bool Gowin::eraseSRAM()
+ {
++	/* UG704 3.4.3 "Erase SRAM": 0x0011081b uses the official
++	 * CONFIG_ENABLE/ERASE_SRAM/NOOP/wait/XFER_DONE/CONFIG_DISABLE/NOOP
++	 * sequence and reports the single status read.
++	 */
++	if (_idcode == 0x0011081b) {
++		printInfo("Erase SRAM ", false);
++		send_command(CONFIG_ENABLE);
++		send_command(ERASE_SRAM);
++		send_command(NOOP);
++		sendClkUs(5000);
++		send_command(XFER_DONE);
++		send_command(CONFIG_DISABLE);
++		send_command(NOOP);
++
++		uint32_t status = readStatusReg();
++		displayReadReg("after erase sram", status);
++		const uint32_t errs = STATUS_BAD_COMMAND | STATUS_ID_VERIFY_FAILED | STATUS_CRC_ERROR;
++		if ((status & errs) == 0 &&
++				(status & STATUS_MEMORY_ERASE) &&
++				(status & STATUS_DONE_FINAL) == 0) {
++			printSuccess("DONE");
++			return true;
++		}
++		printError("FAIL");
++		return false;
++	}
++
+ 	printInfo("Erase SRAM ", false);
+ 	uint32_t status = readStatusReg();
+ 	if (_verbose)

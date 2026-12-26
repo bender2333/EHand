@@ -1,0 +1,12 @@
+Sat Dec 26 00:32:27 UTC 2026
+1162366514
+	Control: I/O- Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Region 0: Memory at b1000000 (64-bit, non-prefetchable) [size=64K]
+	Region 2: Memory at b1010000 (64-bit, non-prefetchable) [size=64K]
+		LnkSta:	Speed 5GT/s (ok), Width x1 (downgraded)
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP- ECRC- UnsupReq- ACSViol-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr-
+COMMAND=0002
+3792d28235d9c23734fa62a5be30e5610583c5dfb6604c43ee9fcb84d97c4f12  msocctl.c
+7bc42fb63eeb71e6b6933078e3fff6ed1cf1c68029beaa22cc12396ebd819a19  msocctl
+d915f63ca123999cd2538ae6f65f3ccd6ce56216c71592aac124d89371ca87d6  image6.svf

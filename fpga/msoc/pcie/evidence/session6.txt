@@ -1,0 +1,29 @@
+./openFPGALoader: OK
+image6.svf: OK
+ORIGINAL
+Sat Dec 26 00:32:00 UTC 2026
+01:00.0 0580: 22c2:1100
+speed=5.0 GT/s PCIe width=4 command=0000
+TDO32=0011081B expected=0011081B mask=FFFFFFFF
+TDO32=00006020 expected=00006020 mask=0000602F
+end of SVF file
+SRAM
+Sat Dec 26 00:32:17 UTC 2026
+01:00.0 0580: 22c2:1100
+speed=5.0 GT/s PCIe width=1 command=0000
+Sat Dec 26 00:32:17 UTC 2026
+01:00.0 0580: 22c2:1100
+speed=5.0 GT/s PCIe width=1 command=0002
+1162366514
+READY
+RESTORING
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 15.00MHz   -> real 15.00MHz  
+Sat Dec 26 00:32:36 UTC 2026
+01:00.0 0580: 22c2:1100
+speed=5.0 GT/s PCIe width=4 command=0000
+RESTORED
+enable=0
+unbound
+	Memory at b1000000 (64-bit, non-prefetchable) [disabled] [size=64K]
+	Memory at b1010000 (64-bit, non-prefetchable) [disabled] [size=64K]

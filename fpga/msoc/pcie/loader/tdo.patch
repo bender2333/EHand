@@ -1,0 +1,11 @@
+--- a/src/svf_jtag.cpp
++++ b/src/svf_jtag.cpp
+@@ -174,6 +174,8 @@
+ 		else
+ 			_jtag->shiftDR(write_buffer, read_buffer, t.len, _enddr);
+ 		if (!t.tdo.empty()) {
++			if (t.len == 32)
++				printf("TDO32=%02X%02X%02X%02X expected=%s mask=%s\n",read_buffer[3],read_buffer[2],read_buffer[1],read_buffer[0],t.tdo.c_str(),t.mask.c_str());
+ 			unsigned char *tdobuf = parse_hex(t.tdo, byte_len, 0);
+ 			unsigned char *maskbuf = parse_hex(t.mask, byte_len, t.mask.empty() ? 1 : 0);
+ 			for (size_t i = 0; i < byte_len; i++) {
